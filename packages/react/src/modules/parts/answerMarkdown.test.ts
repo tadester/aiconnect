@@ -265,11 +265,13 @@ test('while streaming, a list marker whose words have not arrived waits for the 
     kind: 'list', ordered: true, start: 1, dir: 'ltr',
     items: [{ runs: [{ kind: 'text', text: 'First' }] }],
   };
-  for (const marker of ['1.', '1)', '1. ', '+', '+ ', '•', '• ']) {
+  for (const marker of ['1', '12', '1.', '1)', '1. ', '+', '+ ', '•', '• ']) {
     assert.deepEqual(answerBlocks(`Steps:\n\n${marker}`, true), [intro], marker);
   }
   // The next step's marker is not drawn inside the step above it, nested or quoted either.
   assert.deepEqual(answerBlocks('1. First\n2.', true), [first]);
+  // The digit and its dot may stream in separate pieces, so the digit waits too.
+  assert.deepEqual(answerBlocks('1. First\n2', true), [first]);
   assert.deepEqual(answerBlocks('1. First\n\n2. ', true), [first]);
   assert.deepEqual(answerBlocks('- First\n  1.', true), [{
     kind: 'list', ordered: false, dir: 'ltr', items: [{ runs: [{ kind: 'text', text: 'First' }] }],

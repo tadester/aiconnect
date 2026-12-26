@@ -68,8 +68,9 @@ const PARTIAL_RULE = /^ {0,3}([-*_])(?:[ \t]*\1)?[ \t]*$/;
 const PARTIAL_HEADING = /^\s*#{1,6}$/;
 // A list marker whose words have not arrived, with the space after it or not: every marker answerList.ts
 // reads, since `-` and `*` already wait as the start of a divider, and the others showed as a paragraph of
-// their own or inside the item above them.
-const PARTIAL_ITEM = /^[ \t]*(?:[-*+•]|\d+[.)])[ \t]*$/;
+// their own or inside the item above them. A numbered marker's digit waits too, since the digit and its
+// dot may stream in separate pieces; a line holding only a number then waits for the next piece.
+const PARTIAL_ITEM = /^[ \t]*(?:[-*+•]|\d+[.)]?)[ \t]*$/;
 const QUOTE = /^ {0,3}>/;
 // A line that starts with a pipe, which may be the header row of a table whose delimiter row has not arrived.
 const TABLE_ROW = /^ {0,3}\|/;
